@@ -6,20 +6,26 @@
 
 ```bash
 cd orphankey
-python -m pip install -e .
+python -m pip install "orphankey @ git+https://github.com/xuange-hu/orphankey@v1"
 python -m orphankey --keys config/keys.json
 python -m orphankey --keys config/keys.json --format json
 python -m orphankey --keys config/keys.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 orphankey report
   scanned   : 4
-  findings  : 2
-  [critical  ] OK001 keys.json:1 revoked key still referenced
-             evidence: key=old-deploy status=revoked refs=[api,batch]
+  findings  : 4
+  [critical] OK001 keys.json:1 revoked key still referenced
+             evidence: key=old-deploy status=revoked refs=['api', 'batch']
+  [high    ] OK004 keys.json:1 recent use after revocation
+             evidence: key=old-deploy revoked but used 2d ago
+  [high    ] OK002 keys.json:2 active key has no owner
+             evidence: key=orphan-ci owners=[]
+  [high    ] OK003 keys.json:2 stale unreferenced active key
+             evidence: key=orphan-ci last_used=2026-06-01 idle=183d
 ```
 
 ## 规则表
