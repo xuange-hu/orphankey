@@ -1,5 +1,8 @@
 # orphankey
 
+
+[![ci](https://github.com/xuange-hu/orphankey/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/orphankey/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/orphankey/releases/tag/v1)
+
 **密钥标了 revoked,却仍被三个服务引用;另一把 active key 没有 owner。orphankey 把吊销与引用的对账做出来,让「已经注销」不再是一句口头承诺。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
